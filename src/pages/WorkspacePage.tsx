@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { ProductIcon, ProductAvatar } from '../components/ProductIcon';
 import { BrandSpinner } from '../components/BrandSpinner';
+import { assetUrl } from '../utils/assetUrl';
 
 interface WorkspacePageProps {
   onNavigate: (route: RouteName, param?: string) => void;
@@ -604,16 +605,15 @@ export const WorkspacePage: React.FC<WorkspacePageProps> = ({
               Android access depends on supported subscriptions and your verified account status.
             </p>
 
-            <button
-              type="button"
-              onClick={() => {
-                alert('Release download: Connect official production APK repository endpoint.');
-                setAndroidModalOpen(false);
-              }}
-              className="w-full h-10 rounded-xl bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-[var(--brand-text)] text-xs font-bold"
+            <a
+              href={assetUrl('downloads/Xtrinox-v1.0.2-release.apk')}
+              download="Xtrinox-v1.0.2-release.apk"
+              onClick={() => setAndroidModalOpen(false)}
+              className="w-full h-10 rounded-xl bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-[var(--brand-text)] text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-xs"
             >
-              Download APK
-            </button>
+              <Download className="w-4 h-4" />
+              <span>Download APK</span>
+            </a>
           </div>
         </div>
       )}
