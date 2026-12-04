@@ -69,7 +69,16 @@ const normalizeExpirationDate = (cookie: any) => {
   return cookie.session === true ? undefined : seconds;
 };
 
+const EPHEMERAL_NON_AUTH_COOKIE_PATTERNS = [
+  /^_u[am]sid$/i,
+  /^__oailb$/i,
+  /^__cflb$/i,
+];
+
 const isSessionCookie = (name: string) => {
+  if (EPHEMERAL_NON_AUTH_COOKIE_PATTERNS.some((pattern) => pattern.test(name))) {
+    return false;
+  }
   return SESSION_COOKIE_NAME_PATTERNS.some((pattern) => pattern.test(name));
 };
 
